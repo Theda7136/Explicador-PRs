@@ -1,0 +1,27 @@
+{
+  "name": "explicador-de-prs",
+  "version": "0.1.0",
+  "description": "Agente de AgentField que explica pull requests de GitHub en español sencillo",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "explicar": "tsx src/explicar.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@agentfield/sdk": "^0.1.147",
+    "dotenv": "^18.0.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

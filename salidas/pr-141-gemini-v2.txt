@@ -1,0 +1,30 @@
+
+Blandskron/KronDocs #141: feat(web): modo de sesión cookie HttpOnly opcional (#128, parte 2)
+Estado: sin fusionar · Comentarios leídos: 0
+
+Qué cambia: El PR conecta la web para poder usar cookies de autenticación en lugar de guardar tokens en el navegador (una cookie es un archivo donde el navegador guarda tu sesión). Cuando se activa este modo, la aplicación envía las peticiones a través de un intermediario para que la sesión viaje oculta y segura. También actualiza la verificación del usuario al cargar la página sin alterar el comportamiento por defecto.
+Por qué importa: Mejora la seguridad al evitar exponer información sensible de la sesión en el navegador. También deja todo listo para que la web trabaje directamente con las respuestas seguras del backend.
+
+Archivos clave:
+  - frontend/src/app/config/env.ts: Redirige las rutas de los servicios al gateway cuando el modo cookie está activo.
+  - frontend/src/entities/auth/model/auth.session.ts: Maneja la lógica para guardar y recuperar la sesión según el modo seleccionado.
+  - frontend/src/shared/api/httpClient.ts: Configura las peticiones para adjuntar las cookies y los encabezados de seguridad.
+  - frontend/src/features/auth/hooks/useAuth.ts: Conecta el inicio y cierre de sesión con los nuevos puntos de contacto de la API.
+  - frontend/tests/cookie-session-mode.test.js: Suma pruebas automáticas para confirmar que ambos modos de sesión funcionen correctamente.
+  - frontend/docs/DEVELOPMENT.md: Guía a los desarrolladores sobre cómo activar y probar esta funcionalidad.
+
+Riesgo: alto
+  - El autor no probó la aplicación en Docker con un navegador real, por lo que podrían surgir fallas de integración con el gateway proxy.
+  - El inicio de sesión con Google no está soportado en modo cookie en el backend y fallará si el usuario lo intenta.
+  - Al pasar por el gateway proxy, los clientes comparten la IP del contenedor web, lo que puede afectar el límite de intentos de inicio de sesión.
+  - Las sesiones guardadas en modo cookie se descartan por completo si la aplicación se vuelve a cambiar al modo bearer.
+
+Qué probar:
+  - Iniciar sesión y navegar en modo cookie usando Docker para confirmar que el gateway redirija bien las peticiones.
+  - Verificar que en modo cookie no queden tokens de acceso guardados en el almacenamiento local del navegador.
+  - Comprobar que las peticiones de cambio de datos incluyan el token CSRF (protección contra peticiones no autorizadas).
+  - Intentar iniciar sesión con Google en modo cookie para validar que muestre el aviso correspondiente sin abrir sesión.
+  - Cambiar el modo de cookie a bearer y confirmar que pida credenciales nuevamente al recargar.
+  - Ejecutar el conjunto de pruebas automáticas incluyendo el archivo tests/cookie-session-mode.test.js.
+
+Ejecución: exec_20261207_215044_2q6j6hac

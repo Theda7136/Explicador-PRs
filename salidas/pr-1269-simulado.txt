@@ -1,0 +1,16 @@
+
+Agent-Field/agentfield #1269: fix(sdk-typescript): isolate proxy environment variables on Windows  (simulado)
+
+Qué cambia: [Simulado] El PR "fix(sdk-typescript): isolate proxy environment variables on Windows" toca 1 archivo(s) en Agent-Field/agentfield, con 5 líneas nuevas y 2 borradas. Todos los cambios están en pruebas, no en el código que usa la gente.
+Por qué importa: [Simulado] Con una clave real de Gemini aquí saldría la explicación de por qué importa, sacada de la descripción del PR.
+
+Archivos clave:
+  - sdk/typescript/tests/memory_redirects.test.ts: pruebas
+
+Riesgo: bajo
+
+Qué probar:
+  - [Simulado] Correr la suite de pruebas en Windows y en Linux.
+  - [Simulado] Correr las pruebas del proyecto antes y después del cambio.
+
+Ejecución: exec_20261207_211703_9e7lw2px

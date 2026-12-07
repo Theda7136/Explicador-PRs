@@ -1,0 +1,22 @@
+
+Blandskron/KronDocs #141: feat(web): modo de sesión cookie HttpOnly opcional (#128, parte 2)  (simulado)
+
+Qué cambia: [Simulado] El PR "feat(web): modo de sesión cookie HttpOnly opcional (#128, parte 2)" toca 16 archivo(s) en Blandskron/KronDocs, con 567 líneas nuevas y 88 borradas. 1 de esos archivos son pruebas.
+Por qué importa: [Simulado] Con una clave real de Gemini aquí saldría la explicación de por qué importa, sacada de la descripción del PR.
+
+Archivos clave:
+  - frontend/tests/cookie-session-mode.test.js: pruebas
+  - frontend/src/features/auth/hooks/useAuth.ts: código
+  - frontend/src/app/config/env.ts: configuración
+  - frontend/src/entities/auth/model/auth.session.ts: código
+
+Riesgo: alto
+  - [Simulado] Cambia configuración o despliegue: puede afectar otros entornos.
+  - [Simulado] Toca inicio de sesión o seguridad: un error aquí deja gente por fuera o abre un hueco.
+  - [Simulado] El cambio es grande y se recortó; revisar a mano lo que no se mostró.
+
+Qué probar:
+  - [Simulado] Entrar, salir y volver a entrar; probar con la sesión vencida.
+  - [Simulado] Correr las pruebas del proyecto antes y después del cambio.
+
+Ejecución: exec_20261207_211706_6rnkdn0g

@@ -1,0 +1,20 @@
+
+Agent-Field/agentfield #1269: fix(sdk-typescript): isolate proxy environment variables on Windows
+Estado: fusionado por AbirAbbas · Comentarios leídos: 2
+
+Qué cambia: El PR arregla un problema donde las variables del proxy se duplicaban en Windows al correr las pruebas. Ahora solo se asignan esas variables duplicadas cuando se ejecuta en otros sistemas operativos. Esto evita que la configuración de un test afecte a los test siguientes.
+Por qué importa: Permite que todas las pruebas de redirección pasen correctamente en Windows. El mantenedor AbirAbbas ya validó que el arreglo funciona tanto en Windows como en Linux.
+
+Archivos clave:
+  - sdk/typescript/tests/memory_redirects.test.ts: Ajusta la configuración de las variables de entorno del proxy para que no se dupliquen al ejecutar los test en Windows.
+
+Riesgo: bajo
+  - Al no simular las variables de entorno en mayúsculas en Windows durante el test, no se prueba si el código responde a esas variantes en ese sistema.
+  - Posible inconsistencia en la suite de tests entre Windows y otras plataformas si en el futuro se agregan más pruebas sobre proxies.
+
+Qué probar:
+  - Ejecutar los tests de sdk/typescript/tests/memory_redirects.test.ts en Windows y confirmar que pasen todas las pruebas.
+  - Ejecutar los tests en Linux para comprobar que el comportamiento con variables en mayúsculas siga funcionando sin problemas.
+  - Verificar que las variables de entorno del proxy no se filtren a otros tests que corran después.
+
+Ejecución: exec_20261207_214654_yu23hw0e
